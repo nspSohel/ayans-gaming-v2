@@ -1,0 +1,12 @@
+name = "ayans-gaming"
+main = "worker.js"
+compatibility_date = "2026-12-04"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ayans-gaming-db"
+database_id = "ff9b892b-07db-4321-98bf-2a5ce12f562c"
