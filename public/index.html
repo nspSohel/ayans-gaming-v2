@@ -68,7 +68,8 @@ nav a:hover,.footer-links a:hover{color:var(--cyan)}
 }
 .btn{
   display:inline-block;padding:14px 22px;border-radius:10px;
-  font-weight:bold;border:1px solid var(--border);cursor:pointer
+  font-weight:bold;border:1px solid var(--border);cursor:pointer;
+  transition:transform .2s
 }
 .primary{background:linear-gradient(100deg,var(--cyan),var(--purple));color:#080b16}
 .secondary{background:var(--panel);color:white}
@@ -151,6 +152,7 @@ footer{
   padding-top:20px;text-align:center;line-height:1.8
 }
 
+/* Tablet */
 @media(max-width:850px){
   nav{
     display:none;position:absolute;top:72px;left:0;right:0;
@@ -162,13 +164,143 @@ footer{
   .products{grid-template-columns:repeat(2,1fr)}
   .services{grid-template-columns:1fr}
 }
+
+/* Mobile Responsive */
 @media(max-width:550px){
-  .products{grid-template-columns:1fr}
-  .hero{padding:75px 0}
-  .stats{gap:7px}
-  .stat strong{font-size:19px}
-  .stat{padding:15px 5px}
-  .footer-top{flex-direction:column}
+
+  .container{width:92%}
+
+  .nav{min-height:64px}
+
+  .logo{font-size:21px}
+
+  nav{top:64px}
+
+  .menu-btn{padding:8px 11px;font-size:13px}
+
+  /* Compact Hero Section */
+  .hero{
+    padding:42px 0 35px;
+  }
+
+  .tag{
+    padding:7px 12px;
+    font-size:10px;
+    letter-spacing:1.5px;
+  }
+
+  .hero h1{
+    font-size:clamp(30px,8vw,40px);
+    line-height:1.12;
+    margin:18px 0 12px;
+  }
+
+  .hero p{
+    max-width:420px;
+    font-size:14px;
+    line-height:1.6;
+    padding:0 4px;
+  }
+
+  .buttons{
+    gap:10px;
+    margin-top:20px;
+  }
+
+  .btn{
+    padding:12px 17px;
+    font-size:14px;
+  }
+
+  /* Compact Feature Cards */
+  .stats{
+    gap:7px;
+    margin-top:25px;
+  }
+
+  .stat{
+    padding:13px 5px;
+    border-radius:11px;
+  }
+
+  .stat strong{
+    font-size:17px;
+  }
+
+  .stat p{
+    font-size:10px;
+    line-height:1.4;
+    margin:5px 0 0;
+  }
+
+  /* Smaller section spacing */
+  section{
+    padding:45px 0;
+  }
+
+  .section-title{
+    margin-bottom:22px;
+  }
+
+  .section-title h2{
+    font-size:27px;
+  }
+
+  .section-title p{
+    font-size:13px;
+    line-height:1.6;
+  }
+
+  .products{
+    grid-template-columns:1fr;
+  }
+
+  .services{
+    grid-template-columns:1fr;
+    gap:12px;
+  }
+
+  .service{
+    padding:20px;
+  }
+
+  .service .emoji{
+    font-size:30px;
+  }
+
+  .footer-top{
+    flex-direction:column;
+  }
+
+  footer{
+    padding:28px 0;
+  }
+}
+
+/* Extra Small Phones */
+@media(max-width:380px){
+  .logo{font-size:18px}
+
+  .hero h1{
+    font-size:29px;
+  }
+
+  .hero p{
+    font-size:13px;
+  }
+
+  .btn{
+    padding:11px 14px;
+    font-size:13px;
+  }
+
+  .stat strong{
+    font-size:15px;
+  }
+
+  .stat p{
+    font-size:9px;
+  }
 }
 </style>
 </head>
