@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b16">
+<title>AYANS GAMING | Admin Panel</title>
+<style>
+:root{
+  --bg:#080a14;--panel:#12182d;--text:#f5f7ff;
+  --muted:#aab2cb;--cyan:#5ce1ff;--purple:#9b6cff;
+  --line:#ffffff20;--red:#ff647c;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,Arial,sans-serif}
+header{padding:20px;background:#10162a;border-bottom:1px solid var(--line)}
+.wrap{width:min(1100px,94%);margin:auto}
+.brand{font-size:22px;font-weight:900}
+.brand span{color:var(--cyan)}
+header p{color:var(--muted);margin:5px 0 0}
+main{padding:25px 0 50px}
+h2{margin:0 0 18px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:22px}
+label{display:block;color:var(--muted);font-size:13px;margin:13px 0 6px}
+input,textarea,select{
+  width:100%;padding:13px;border-radius:10px;
+  border:1px solid var(--line);background:#090e20;
+  color:white;font:inherit;outline:none
+}
+textarea{min-height:90px;resize:vertical}
+input:focus,textarea:focus,select:focus{border-color:var(--cyan)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+button{border:0;border-radius:10px;padding:12px 17px;font-weight:800;cursor:pointer;margin-top:14px;background:linear-gradient(100deg,var(--cyan),#a58aff);color:#080b17}
+button.secondary{background:#26304c;color:white}
+button.danger{background:#7d263b;color:white}
+button:disabled{opacity:.5;cursor:not-allowed}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+#message{margin:12px 0;color:var(--cyan);white-space:pre-wrap}
+.product{padding:15px;border:1px solid var(--line);border-radius:13px;margin:12px 0;display:grid;grid-template-columns:90px 1fr;gap:14px}
+.product img{width:90px;height:90px;object-fit:cover;border-radius:10px;background:#080a14}
+.product h3{margin:0 0 6px}
+.product p{margin:5px 0;color:var(--muted);font-size:14px}
+.price{color:var(--cyan);font-weight:900}
+.status{font-size:12px;color:var(--muted)}
+.empty{color:var(--muted);padding:15px 0}
+@media(max-width:600px){
+  .row{grid-template-columns:1fr}
+  .product{grid-template-columns:70px 1fr}
+  .product img{width:70px;height:70px}
+  .panel{padding:15px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="wrap">
+  <div class="brand">AYANS <span>GAMING</span></div>
+  <p>Admin Dashboard | Manage Products</p>
+ </div>
+</header>
+
+<main class="wrap">
+
+<section class="panel">
+ <h2 id="formTitle">＋ Add New Product</h2>
+
+ <form id="productForm">
+  <input type="hidden" id="productId">
+
+  <label>Product Name *</label>
+  <input id="name" required maxlength="150" placeholder="Example: Free Fire Account">
+
+  <div class="row">
+   <div>
+    <label>Category</label>
+    <input id="category" placeholder="Gaming Account">
+   </div>
+   <div>
+    <label>Price (USD)</label>
+    <input id="price" type="number" min="0" step="0.01" placeholder="5.00">
+    <small style="color:#aab2cb">Enter price in US Dollars ($)</small>
+   </div>
+  </div>
+
+  <label>Description</label>
+  <textarea id="description" placeholder="Product details..."></textarea>
+
+  <label>Product Image URL</label>
+  <input id="image_url" type="url" placeholder="https://example.com/image.jpg">
+
+  <label>Status</label>
+  <select id="status">
+   <option value="available">Available</option>
+   <option value="sold">Sold</option>
+   <option value="hidden">Hidden</option>
+  </select>
+
+  <div class="actions">
+   <button type="submit" id="saveBtn">Save Product</button>
+   <button type="button" class="secondary" id="cancelBtn" hidden>Cancel Edit</button>
+  </div>
+ </form>
+
+ <div id="message" role="status"></div>
+</section>
+
+<section class="panel">
+ <div class="actions" style="justify-content:space-between">
+  <h2>📦 All Products</h2>
+  <button type="button" class="secondary" id="refreshBtn">↻ Refresh</button>
+ </div>
+ <div id="productList">
+  <p class="empty">Loading products...</p>
+ </div>
+</section>
+
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const form=$("productForm");
+const list=$("productList");
+const message=$("message");
+let products=[];
+
+function formatUSD(value){
+  if(value===null||value===undefined||String(value).trim()===""){
+    return "Price on request";
+  }
+  const amount=Number(String(value).replace(/[$,\s]/g,""));
+  if(!Number.isFinite(amount))return "Price on request";
+  return new Intl.NumberFormat("en-US",{
+    style:"currency",currency:"USD"
+  }).format(amount);
+}
+
+function showMessage(text,error=false){
+  message.textContent=text;
+  message.style.color=error?"#ff647c":"#5ce1ff";
+}
+
+async function api(url,options={}){
+  const response=await fetch(url,{
+    ...options,
+    headers:{
+      "Content-Type":"application/json",
+      ...(options.headers||{})
+    }
+  });
+
+  if(!response.ok){
+    let detail="";
+    try{
+      const data=await response.json();
+      detail=data.error||"";
+    }catch{}
+    throw new Error(detail||"Request failed: "+response.status);
+  }
+
+  if(response.status===204)return null;
+  return response.json();
+}
+
+function resetForm(){
+  form.reset();
+  $("productId").value="";
+  $("formTitle").textContent="＋ Add New Product";
+  $("saveBtn").textContent="Save Product";
+  $("cancelBtn").hidden=true;
+}
+
+function makeElement(tag,text,className){
+  const el=document.createElement(tag);
+  if(text!==undefined)el.textContent=text;
+  if(className)el.className=className;
+  return el;
+}
+
+function renderProducts(){
+  list.replaceChildren();
+
+  if(!products.length){
+    list.append(makeElement("p","No products found.","empty"));
+    return;
+  }
+
+  products.forEach(product=>{
+    const card=makeElement("article",undefined,"product");
+
+    if(product.image_url){
+      const img=document.createElement("img");
+      img.src=product.image_url;
+      img.alt=product.name||"Product";
+      img.loading="lazy";
+      img.onerror=()=>img.removeAttribute("src");
+      card.append(img);
+    }else{
+      card.append(makeElement("div","🎮","product"));
+    }
+
+    const info=document.createElement("div");
+    info.append(makeElement("h3",product.name));
+
+    info.append(makeElement("p",product.description||"No description"));
+
+    info.append(makeElement("p",formatUSD(product.price),"price"));
+
+    info.append(makeElement("p",
+      "Category: "+(product.category||"Gaming Account"),"status"));
+
+    info.append(makeElement("p",
+      "Status: "+(product.status||"available"),"status"));
+
+    const actions=makeElement("div",undefined,"actions");
+
+    const edit=makeElement("button","Edit","secondary");
+    edit.type="button";
+    edit.addEventListener("click",()=>editProduct(product));
+
+    const del=makeElement("button","Delete","danger");
+    del.type="button";
+    del.addEventListener("click",()=>deleteProduct(product));
+
+    actions.append(edit,del);
+    info.append(actions);
+    card.append(info);
+    list.append(card);
+  });
+}
+
+async function loadProducts(){
+  list.replaceChildren(makeElement("p","Loading...","empty"));
+
+  try{
+    const data=await api("/api/products");
+    products=Array.isArray(data)?data:[];
+    renderProducts();
+  }catch(error){
+    list.replaceChildren(makeElement(
+      "p","Could not load products: "+error.message,"empty"
+    ));
+  }
+}
+
+function editProduct(product){
+  $("productId").value=product.id;
+  $("name").value=product.name||"";
+  $("category").value=product.category||"Gaming Account";
+  $("price").value=product.price||"";
+  $("description").value=product.description||"";
+  $("image_url").value=product.image_url||"";
+  $("status").value=product.status||"available";
+
+  $("formTitle").textContent="✏️ Edit Product";
+  $("saveBtn").textContent="Update Product";
+  $("cancelBtn").hidden=false;
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+async function deleteProduct(product){
+  if(!confirm("Delete "+product.name+"?"))return;
+
+  try{
+    await api("/api/admin/products/"+encodeURIComponent(product.id),{
+      method:"DELETE"
+    });
+    showMessage("Product deleted successfully.");
+    await loadProducts();
+  }catch(error){
+    showMessage(error.message,true);
+  }
+}
+
+form.addEventListener("submit",async event=>{
+  event.preventDefault();
+
+  const id=$("productId").value;
+
+  const data={
+    name:$("name").value.trim(),
+    category:$("category").value.trim()||"Gaming Account",
+    price:$("price").value.trim(),
+    description:$("description").value.trim(),
+    image_url:$("image_url").value.trim(),
+    status:$("status").value
+  };
+
+  if(!data.name){
+    showMessage("Product name is required.",true);
+    return;
+  }
+
+  if(data.price!==""&&(!Number.isFinite(Number(data.price))||Number(data.price)<0)){
+    showMessage("Please enter a valid USD price.",true);
+    return;
+  }
+
+  $("saveBtn").disabled=true;
+  showMessage(id?"Updating product...":"Adding product...");
+
+  try{
+    await api(id
+      ?"/api/admin/products/"+encodeURIComponent(id)
+      :"/api/admin/products",{
+        method:id?"PUT":"POST",
+        body:JSON.stringify(data)
+      });
+
+    showMessage(id?"Product updated!":"Product added!");
+    resetForm();
+    await loadProducts();
+  }catch(error){
+    showMessage(error.message,true);
+  }finally{
+    $("saveBtn").disabled=false;
+  }
+});
+
+$("cancelBtn").addEventListener("click",resetForm);
+$("refreshBtn").addEventListener("click",loadProducts);
+
+loadProducts();
+</script>
+</body>
+</html>
