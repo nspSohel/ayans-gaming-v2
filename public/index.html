@@ -1,0 +1,827 @@
+HTML
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080b16">
+
+<title>AYANS GAMING | Gaming Accounts & Digital Services</title>
+<meta name="description" content="AYANS GAMING - Explore gaming accounts and digital services. Contact us for product information and support.">
+
+<style>
+:root{
+  --bg:#080b16;
+  --panel:#11182b;
+  --cyan:#55e5ff;
+  --purple:#9c70ff;
+  --white:#f5f7ff;
+  --muted:#aab3ca;
+  --border:#ffffff18;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,sans-serif}
+a{text-decoration:none;color:inherit}
+.container{width:min(1150px,92%);margin:auto}
+
+header{
+  position:sticky;top:0;z-index:20;
+  background:#080b16ed;backdrop-filter:blur(15px);
+  border-bottom:1px solid var(--border)
+}
+.nav{
+  min-height:72px;display:flex;align-items:center;
+  justify-content:space-between;gap:15px
+}
+.logo{font-size:23px;font-weight:1000;letter-spacing:1px}
+.logo span{color:var(--cyan)}
+nav{display:flex;gap:20px;color:var(--muted);font-size:13px}
+nav a:hover,.footer-links a:hover{color:var(--cyan)}
+.menu-btn{
+  display:none;background:var(--panel);color:white;
+  border:1px solid var(--border);padding:9px 13px;border-radius:8px
+}
+
+.hero{
+  padding:95px 0 85px;text-align:center;
+  background:radial-gradient(ellipse at 20% 10%,#174b6955,transparent 45%),
+  radial-gradient(ellipse at 80% 40%,#6635a844,transparent 45%)
+}
+.tag{
+  display:inline-block;border:1px solid #55e5ff55;color:var(--cyan);
+  padding:9px 16px;border-radius:30px;font-size:12px;letter-spacing:2px
+}
+.hero h1{
+  font-size:clamp(38px,7vw,75px);line-height:1.08;
+  margin:25px 0 15px;font-weight:1000
+}
+.gradient{
+  background:linear-gradient(90deg,var(--cyan),var(--purple));
+  background-clip:text;-webkit-background-clip:text;color:transparent
+}
+.hero p{
+  max-width:600px;margin:0 auto;color:var(--muted);
+  line-height:1.8;font-size:16px
+}
+.buttons{
+  display:flex;justify-content:center;flex-wrap:wrap;
+  gap:13px;margin-top:30px
+}
+.btn{
+  display:inline-block;padding:14px 22px;border-radius:10px;
+  font-weight:bold;border:1px solid var(--border);cursor:pointer
+}
+.primary{background:linear-gradient(100deg,var(--cyan),var(--purple));color:#080b16}
+.secondary{background:var(--panel);color:white}
+.btn:hover{transform:translateY(-2px)}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:40px}
+.stat{padding:20px 10px;background:#ffffff08;border:1px solid var(--border);border-radius:13px}
+.stat strong{font-size:23px;color:var(--cyan)}
+.stat p{font-size:12px;margin-top:6px}
+
+section{padding:65px 0}
+.section-title{text-align:center;margin-bottom:30px}
+.section-title h2{font-size:32px;margin:0 0 12px}
+.section-title p{color:var(--muted);line-height:1.7}
+
+.search{
+  width:100%;padding:15px;border-radius:11px;background:var(--panel);
+  color:white;border:1px solid var(--border);outline:none;font-size:15px
+}
+.search:focus{border-color:var(--cyan)}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin:17px 0 25px}
+.filter{
+  border:1px solid var(--border);background:var(--panel);
+  color:var(--muted);padding:9px 15px;border-radius:30px;cursor:pointer
+}
+.filter.active{background:var(--cyan);color:#080b16;border-color:var(--cyan);font-weight:bold}
+
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.product{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:15px;overflow:hidden;transition:.2s
+}
+.product:hover{transform:translateY(-5px);border-color:#55e5ff77}
+.product-img{width:100%;height:190px;object-fit:cover;background:#080b16;display:block}
+.product-content{padding:17px}
+.category{font-size:11px;color:var(--cyan);text-transform:uppercase;letter-spacing:1px}
+.product h3{margin:10px 0;font-size:18px}
+.description{color:var(--muted);font-size:13px;line-height:1.6;min-height:40px}
+.product-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:17px}
+.price{color:var(--cyan);font-size:19px;font-weight:bold}
+.order{
+  background:linear-gradient(100deg,var(--cyan),var(--purple));
+  color:#080b16;border:0;border-radius:8px;padding:10px 13px;
+  font-weight:bold;cursor:pointer
+}
+.empty{
+  grid-column:1/-1;text-align:center;padding:35px 10px;
+  color:var(--muted);background:var(--panel);border-radius:12px
+}
+.loading{color:var(--cyan)}
+
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.service{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:14px;padding:25px;text-align:center
+}
+.service .emoji{font-size:35px}
+.service h3{margin:15px 0 8px}
+.service p{color:var(--muted);font-size:13px;line-height:1.7}
+
+.contact-box{
+  background:linear-gradient(120deg,#12374c,#291d50);
+  border:1px solid var(--border);padding:35px 20px;
+  border-radius:17px;text-align:center
+}
+.contact-box h2{font-size:30px;margin-top:0}
+.contact-box p{color:#d1d9eb;line-height:1.7}
+
+.contact-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:15px;margin-top:25px;text-align:left
+}
+.contact-card{
+  background:#ffffff0b;border:1px solid var(--border);
+  border-radius:12px;padding:18px
+}
+.contact-card h3{margin:0 0 9px;font-size:16px;color:var(--cyan)}
+.contact-card p{margin:0 0 10px;overflow-wrap:anywhere}
+.contact-card a{color:var(--white);text-decoration:underline;text-underline-offset:4px}
+
+.info-section{padding:45px 0}
+.info-card{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:15px;padding:30px;margin-bottom:20px
+}
+.info-card h2{font-size:27px;margin:0 0 20px}
+.info-card h3{font-size:17px;color:var(--cyan);margin:25px 0 9px}
+.info-card p,.info-card li{
+  color:var(--muted);font-size:14px;line-height:1.9
+}
+.info-card ul{padding-left:22px}
+.updated{font-size:12px!important;color:#8491ad!important}
+.notice{
+  border-left:3px solid var(--cyan);padding:12px 15px;
+  background:#55e5ff0b;border-radius:5px
+}
+
+footer{
+  padding:35px 0;border-top:1px solid var(--border);
+  color:var(--muted);font-size:13px
+}
+.footer-top{
+  display:flex;justify-content:space-between;
+  align-items:flex-start;gap:25px;flex-wrap:wrap
+}
+.footer-links{display:flex;gap:16px;flex-wrap:wrap}
+.footer-links a{font-size:13px}
+.footer-bottom{
+  border-top:1px solid var(--border);margin-top:25px;
+  padding-top:20px;text-align:center;line-height:1.8
+}
+
+@media(max-width:850px){
+  nav{
+    display:none;position:absolute;top:72px;left:0;right:0;
+    background:#101629;padding:20px;flex-direction:column;
+    border-bottom:1px solid var(--border)
+  }
+  nav.open{display:flex}
+  .menu-btn{display:block}
+  .products{grid-template-columns:repeat(2,1fr)}
+  .services{grid-template-columns:1fr}
+}
+@media(max-width:550px){
+  .products,.contact-grid{grid-template-columns:1fr}
+  .hero{padding:75px 0}
+  .stats{gap:7px}
+  .stat strong{font-size:19px}
+  .stat{padding:15px 5px}
+  .info-card{padding:20px}
+  .footer-top{flex-direction:column}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="container nav">
+  <a href="#" class="logo">AYANS <span>GAMING</span></a>
+
+  <nav id="nav">
+   <a href="#">Home</a>
+   <a href="#products">Products</a>
+   <a href="#services">Services</a>
+   <a href="#about">About Us</a>
+   <a href="#contact">Contact Us</a>
+  </nav>
+
+  <button class="menu-btn" id="menuBtn" type="button">☰ Menu</button>
+ </div>
+</header>
+
+<main>
+
+<!-- HOME -->
+<section class="hero">
+ <div class="container">
+  <span class="tag">WELCOME TO AYANS GAMING</span>
+  <h1>LEVEL UP YOUR<br><span class="gradient">GAMING WORLD</span></h1>
+  <p>
+   Explore gaming accounts and digital products.
+   Discover available products and contact us for information and assistance.
+  </p>
+
+  <div class="buttons">
+   <a href="#products" class="btn primary">Explore Products →</a>
+   <a href="#contact" class="btn secondary">Contact Us</a>
+  </div>
+
+  <div class="stats">
+   <div class="stat"><strong>Easy</strong><p>Product Browsing</p></div>
+   <div class="stat"><strong>Direct</strong><p>Customer Contact</p></div>
+   <div class="stat"><strong>Support</strong><p>Product Assistance</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+ <div class="container">
+  <div class="section-title">
+   <h2>Our <span class="gradient">Products</span></h2>
+   <p>Explore our available gaming products and digital services.</p>
+  </div>
+
+  <input id="search" class="search" type="search" placeholder="🔎 Search products...">
+
+  <div class="filters" id="filters">
+   <button class="filter active" data-category="all">All Products</button>
+  </div>
+
+  <div class="products" id="productList">
+   <div class="empty loading">Loading products...</div>
+  </div>
+ </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+ <div class="container">
+  <div class="section-title">
+   <h2>Our <span class="gradient">Services</span></h2>
+   <p>Browse our products and contact us for assistance.</p>
+  </div>
+
+  <div class="services">
+   <div class="service">
+    <div class="emoji">🎮</div>
+    <h3>Gaming Products</h3>
+    <p>Explore gaming accounts and available digital products.</p>
+   </div>
+
+   <div class="service">
+    <div class="emoji">📱</div>
+    <h3>Easy Contact</h3>
+    <p>Reach us through our listed contact channels for product information.</p>
+   </div>
+
+   <div class="service">
+    <div class="emoji">💬</div>
+    <h3>Customer Support</h3>
+    <p>Contact our team with your questions about listed products.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ABOUT US -->
+<section id="about" class="info-section">
+ <div class="container">
+  <div class="info-card">
+   <h2>About <span class="gradient">AYANS GAMING</span></h2>
+   <p>
+    Welcome to AYANS GAMING, an online platform showcasing gaming accounts
+    and digital products. Our goal is to make it easy for visitors to
+    explore available listings and contact us for further information.
+   </p>
+
+   <h3>What We Do</h3>
+   <p>
+    We display product information, descriptions and listed prices.
+    Visitors can browse the available products and contact us directly
+    to ask questions or discuss an order.
+   </p>
+
+   <h3>Our Approach</h3>
+   <p>
+    We aim to provide clear product information, accessible contact
+    options and a straightforward browsing experience.
+   </p>
+
+   <h3>Contact and Support</h3>
+   <p>
+    If you have a question about AYANS GAMING or any listed product,
+    please visit our Contact Us section.
+   </p>
+  </div>
+ </div>
+</section>
+
+<!-- CONTACT US -->
+<section id="contact">
+ <div class="container">
+  <div class="contact-box">
+   <h2>Contact <span class="gradient">AYANS GAMING</span></h2>
+   <p>
+    Have a question about a product? Contact us through any of the
+    following channels.
+   </p>
+
+   <div class="contact-grid">
+
+    <div class="contact-card">
+     <h3>WhatsApp</h3>
+     <p>+8801731336038</p>
+     <a href="https://wa.me/8801731336038" target="_blank" rel="noopener">
+      Message us on WhatsApp →
+     </a>
+    </div>
+
+    <div class="contact-card">
+     <h3>Email</h3>
+     <p>nspsohel.bd@gmail.com</p>
+     <a href="mailto:nspsohel.bd@gmail.com">Send an Email →</a>
+    </div>
+
+    <div class="contact-card">
+     <h3>Telegram</h3>
+     <p>@nspsohel</p>
+     <a href="https://t.me/nspsohel" target="_blank" rel="noopener">
+      Contact on Telegram →
+     </a>
+    </div>
+
+    <div class="contact-card">
+     <h3>Twitter / X</h3>
+     <p>@nspsohel</p>
+     <a href="https://x.com/nspsohel" target="_blank" rel="noopener">
+      Visit our X profile →
+     </a>
+    </div>
+
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- PRIVACY POLICY -->
+<section id="privacy" class="info-section">
+ <div class="container">
+  <div class="info-card">
+   <h2>Privacy <span class="gradient">Policy</span></h2>
+   <p class="updated">Last Updated: December 5, 2026</p>
+
+   <p>
+    AYANS GAMING respects your privacy. This Privacy Policy explains
+    what information may be processed when you visit our website,
+    how it may be used and what choices may be available to you.
+   </p>
+
+   <h3>1. Information We Collect</h3>
+   <p>
+    You can browse the public pages of this website without submitting
+    personal information through a website registration form.
+    If you contact us, you may choose to provide information such as
+    your name, email address, phone number and the contents of your message.
+   </p>
+   <p>
+    Our hosting provider may process technical information such as
+    IP addresses, browser details, request information and server logs
+    to operate, maintain and protect the website.
+   </p>
+
+   <h3>2. How We Use Information</h3>
+   <p>Information may be used to:</p>
+   <ul>
+    <li>Respond to questions and customer support requests.</li>
+    <li>Provide information about products and services.</li>
+    <li>Maintain website functionality and security.</li>
+    <li>Identify technical problems and improve the website.</li>
+    <li>Meet applicable legal requirements.</li>
+   </ul>
+
+   <h3>3. Cookies and Similar Technologies</h3>
+   <p>
+    Our hosting provider or third-party services may use cookies or
+    similar technologies for security, functionality, analytics or
+    advertising, depending on which services are enabled.
+    You can review cookie controls in your browser settings.
+   </p>
+
+   <h3>4. Third-Party Services and Advertising</h3>
+   <p>
+    This website may link to third-party services such as WhatsApp,
+    Telegram, email providers and social media platforms.
+    When you use those services, their own privacy policies and terms
+    apply.
+   </p>
+   <p>
+    If third-party advertising services, including AppLovin, are enabled
+    on this website, those providers may process information such as
+    device identifiers, IP address, cookie information, advertising
+    interactions or other technical data as described in their policies
+    and applicable settings.
+   </p>
+   <p>
+    We will update this policy to reflect the advertising and analytics
+    services actually used on the website. Mentioning a provider here
+    does not mean that its services are currently active.
+   </p>
+
+   <h3>5. Data Sharing</h3>
+   <p>
+    We do not offer personal information for sale. Information may be
+    processed by hosting, security, communication or other service
+    providers where necessary to operate the website, or disclosed
+    where required by law.
+   </p>
+
+   <h3>6. Data Security and Retention</h3>
+   <p>
+    We take reasonable steps to protect information handled by us.
+    However, no website or internet transmission can be guaranteed
+    to be completely secure. Information is retained only as long as
+    reasonably necessary for its purpose or as required by law.
+   </p>
+
+   <h3>7. Children's Privacy</h3>
+   <p>
+    This website is not intended to knowingly collect personal
+    information from children in violation of applicable laws.
+    Parents or guardians who believe a child has provided personal
+    information may contact us to discuss the matter.
+   </p>
+
+   <h3>8. Your Choices</h3>
+   <p>
+    You may choose not to send us personal information. You can also
+    contact us to ask about information you have submitted directly
+    to us, subject to applicable law and verification requirements.
+   </p>
+
+   <h3>9. Changes to This Policy</h3>
+   <p>
+    We may update this Privacy Policy when our website, services
+    or legal obligations change. The latest update date will be
+    displayed at the top of this page.
+   </p>
+
+   <h3>10. Contact Us</h3>
+   <p>
+    For privacy-related questions, email us at
+    <a href="mailto:nspsohel.bd@gmail.com">nspsohel.bd@gmail.com</a>.
+   </p>
+  </div>
+ </div>
+</section>
+
+<!-- TERMS & CONDITIONS -->
+<section id="terms" class="info-section">
+ <div class="container">
+  <div class="info-card">
+   <h2>Terms & <span class="gradient">Conditions</span></h2>
+   <p class="updated">Last Updated: December 5, 2026</p>
+
+   <p>
+    Welcome to AYANS GAMING. By accessing or using this website,
+    you agree to these Terms & Conditions. If you do not agree,
+    please discontinue using the website.
+   </p>
+
+   <h3>1. Website Use</h3>
+   <p>
+    You agree to use this website lawfully and responsibly.
+    You must not misuse the website, attempt unauthorized access
+    or interfere with its operation.
+   </p>
+
+   <h3>2. Product Information</h3>
+   <p>
+    Product descriptions, images, availability and prices are provided
+    for general information. Product availability and listed prices
+    may change without prior notice. Please contact us to confirm
+    current product details before placing an order.
+   </p>
+
+   <h3>3. Orders and Communication</h3>
+   <p>
+    Contacting us through WhatsApp or another listed channel is an
+    inquiry and does not automatically mean an order has been accepted.
+    An order is subject to confirmation and any applicable terms
+    communicated by us.
+   </p>
+
+   <h3>4. Digital Products and Third-Party Rules</h3>
+   <p>
+    Some listed products may relate to third-party games or platforms.
+    Those platforms have their own terms, account rules and restrictions.
+    Users are responsible for reviewing and following the applicable
+    rules before purchasing or using any third-party digital product.
+   </p>
+   <p>
+    AYANS GAMING is not affiliated with or endorsed by third-party
+    game publishers unless explicitly stated.
+   </p>
+
+   <h3>5. User Responsibilities</h3>
+   <ul>
+    <li>Provide accurate information when contacting us.</li>
+    <li>Do not use the website for unlawful activities.</li>
+    <li>Respect the terms and policies of third-party platforms.</li>
+    <li>Do not share passwords, verification codes or sensitive account
+        information unnecessarily.</li>
+   </ul>
+
+   <h3>6. Payments and Transactions</h3>
+   <p>
+    Any payment-related terms, where applicable, must be confirmed
+    directly with us before a transaction. Do not assume that a
+    displayed product price alone confirms an order or payment.
+   </p>
+
+   <h3>7. Intellectual Property</h3>
+   <p>
+    Website text, design elements and branding are intended for use
+    by AYANS GAMING unless otherwise stated. Third-party names,
+    logos and game assets belong to their respective owners.
+   </p>
+
+   <h3>8. Third-Party Links</h3>
+   <p>
+    Our website may link to external websites and services.
+    We do not control their content, availability or privacy practices.
+    You use third-party services at your own discretion.
+   </p>
+
+   <h3>9. Disclaimer and Limitation</h3>
+   <p>
+    The website is provided on an available basis. To the extent
+    permitted by applicable law, AYANS GAMING is not responsible
+    for interruptions caused by hosting providers, external platforms
+    or other circumstances outside our reasonable control.
+   </p>
+
+   <h3>10. Changes to These Terms</h3>
+   <p>
+    We may revise these Terms & Conditions from time to time.
+    Updated terms will be published on this page.
+   </p>
+
+   <h3>11. Contact</h3>
+   <p>
+    If you have questions about these terms, contact us at
+    <a href="mailto:nspsohel.bd@gmail.com">nspsohel.bd@gmail.com</a>.
+   </p>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+ <div class="container">
+
+  <div class="footer-top">
+   <div>
+    <div class="logo">AYANS <span>GAMING</span></div>
+    <p>Gaming Accounts & Digital Products</p>
+   </div>
+
+   <div class="footer-links">
+    <a href="#about">About Us</a>
+    <a href="#contact">Contact Us</a>
+    <a href="#privacy">Privacy Policy</a>
+    <a href="#terms">Terms & Conditions</a>
+   </div>
+  </div>
+
+  <div class="footer-bottom">
+   <p>© <span id="year"></span> AYANS GAMING. All rights reserved.</p>
+   <p>For questions, email nspsohel.bd@gmail.com</p>
+  </div>
+
+ </div>
+</footer>
+
+<script>
+const WHATSAPP = "8801731336038";
+
+const productList = document.getElementById("productList");
+const searchInput = document.getElementById("search");
+const filters = document.getElementById("filters");
+
+let products = [];
+let activeCategory = "all";
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+document.getElementById("menuBtn").addEventListener("click",()=>{
+  document.getElementById("nav").classList.toggle("open");
+});
+
+document.querySelectorAll("#nav a").forEach(link=>{
+  link.addEventListener("click",()=>{
+    document.getElementById("nav").classList.remove("open");
+  });
+});
+
+function make(tag,text,className){
+  const element=document.createElement(tag);
+  if(text!==undefined)element.textContent=text;
+  if(className)element.className=className;
+  return element;
+}
+
+/* USD price formatter */
+function formatUSD(value){
+  if(value===null || value===undefined || String(value).trim()===""){
+    return "Price on request";
+  }
+
+  const amount=Number(String(value).replace(/[$,\s]/g,""));
+
+  if(!Number.isFinite(amount)) return "Price on request";
+
+  return new Intl.NumberFormat("en-US",{
+    style:"currency",
+    currency:"USD"
+  }).format(amount);
+}
+
+function createFilters(){
+  filters.replaceChildren();
+
+  const categories=[
+    "all",
+    ...new Set(products.map(p=>p.category||"Gaming Account"))
+  ];
+
+  categories.forEach(category=>{
+    const button=make(
+      "button",
+      category==="all"?"All Products":category,
+      "filter"+(activeCategory===category?" active":"")
+    );
+
+    button.type="button";
+    button.dataset.category=category;
+
+    button.addEventListener("click",()=>{
+      activeCategory=category;
+      createFilters();
+      renderProducts();
+    });
+
+    filters.append(button);
+  });
+}
+
+function renderProducts(){
+  productList.replaceChildren();
+
+  const term=searchInput.value.trim().toLowerCase();
+
+  const visible=products.filter(product=>{
+    const category=product.category||"Gaming Account";
+    const matchesCategory=activeCategory==="all"||category===activeCategory;
+
+    const matchesSearch=[
+      product.name,
+      product.category,
+      product.description
+    ].join(" ").toLowerCase().includes(term);
+
+    return matchesCategory&&matchesSearch;
+  });
+
+  if(!visible.length){
+    productList.append(make(
+      "div",
+      "No products found. Please check again later.",
+      "empty"
+    ));
+    return;
+  }
+
+  visible.forEach(product=>{
+    const card=make("article",undefined,"product");
+
+    if(product.image_url){
+      const img=document.createElement("img");
+      img.className="product-img";
+      img.src=product.image_url;
+      img.alt=product.name||"Gaming product";
+      img.loading="lazy";
+      img.onerror=()=>img.style.display="none";
+      card.append(img);
+    }else{
+      const placeholder=make("div","🎮");
+      placeholder.className="product-img";
+      placeholder.style.display="grid";
+      placeholder.style.placeItems="center";
+      placeholder.style.fontSize="55px";
+      card.append(placeholder);
+    }
+
+    const content=make("div",undefined,"product-content");
+
+    content.append(make(
+      "span",
+      product.category||"Gaming Account",
+      "category"
+    ));
+
+    content.append(make(
+      "h3",
+      product.name||"Gaming Product"
+    ));
+
+    content.append(make(
+      "p",
+      product.description||"Contact us for product details.",
+      "description"
+    ));
+
+    const bottom=make("div",undefined,"product-bottom");
+    const displayPrice=formatUSD(product.price);
+
+    bottom.append(make("span",displayPrice,"price"));
+
+    const order=make("button","Order Now","order");
+    order.type="button";
+
+    order.addEventListener("click",()=>{
+      const message=
+        "Hello AYANS GAMING!\n"+
+        "I want to know more about: "+(product.name||"Gaming Product")+"\n"+
+        "Listed Price: "+displayPrice+"\n"+
+        "Please provide product details.";
+
+      window.open(
+        "https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(message),
+        "_blank",
+        "noopener"
+      );
+    });
+
+    bottom.append(order);
+    content.append(bottom);
+    card.append(content);
+    productList.append(card);
+  });
+}
+
+searchInput.addEventListener("input",renderProducts);
+
+async function loadProducts(){
+  try{
+    const response=await fetch("/api/products",{cache:"no-store"});
+
+    if(!response.ok){
+      throw new Error("Product API error: "+response.status);
+    }
+
+    const data=await response.json();
+
+    if(!Array.isArray(data)){
+      throw new Error("Invalid product data");
+    }
+
+    products=data.filter(p=>p.status==="available");
+
+    createFilters();
+    renderProducts();
+
+  }catch(error){
+    console.error(error);
+
+    productList.replaceChildren(make(
+      "div",
+      "Products could not be loaded. Please try again later.",
+      "empty"
+    ));
+  }
+}
+
+loadProducts();
+</script>
+
+</body>
+</html>
