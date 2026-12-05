@@ -323,5 +323,34 @@ $("refreshBtn").addEventListener("click",loadProducts);
 
 loadProducts();
 </script>
+<button id="logoutBtn" style="
+  position:fixed;
+  top:15px;
+  right:15px;
+  padding:11px 18px;
+  background:#e53935;
+  color:white;
+  border:0;
+  border-radius:8px;
+  font-weight:bold;
+  cursor:pointer;
+  z-index:9999;
+">
+  Logout
+</button>
+
+<script>
+document.getElementById("logoutBtn").addEventListener("click", async () => {
+  if (!confirm("আপনি কি Logout করতে চান?")) return;
+
+  try {
+    await fetch("/api/admin/logout", {
+      method: "POST"
+    });
+  } finally {
+    window.location.href = "/admin/login/";
+  }
+});
+</script>
 </body>
 </html>
