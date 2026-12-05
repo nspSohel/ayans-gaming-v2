@@ -11,3 +11,6 @@ run_worker_first = true
 binding = "DB"
 database_name = "ayans-gaming-db"
 database_id = "ff9b892b-07db-4321-98bf-2a5ce12f562c"
+[[r2_buckets]]
+binding = "IMAGES"
+bucket_name = "ayans-gaming-images"
